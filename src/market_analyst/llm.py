@@ -5,6 +5,10 @@ from langchain_core.language_models import BaseChatModel
 
 from market_analyst.config import get_settings
 
+# Nouvelles tentatives (avec backoff du SDK) sur erreurs transitoires, notamment
+# les 429 de l'offre gratuite Gemini quand plusieurs agents appellent en parallèle.
+LLM_MAX_RETRIES = 4
+
 
 def get_llm(temperature: float = 0.0, **kwargs) -> BaseChatModel:
     """Retourne le ChatModel configuré via `langchain.chat_models.init_chat_model`.

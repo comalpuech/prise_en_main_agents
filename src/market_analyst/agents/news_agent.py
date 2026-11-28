@@ -10,7 +10,7 @@ from langgraph.graph.state import CompiledStateGraph
 from pydantic import BaseModel, Field
 
 from market_analyst.config import get_settings
-from market_analyst.llm import get_llm
+from market_analyst.llm import LLM_MAX_RETRIES, get_llm
 from market_analyst.memory.news_memory import SynthesisMemoryMiddleware
 from market_analyst.state import AnalystState, NewsItem
 from market_analyst.tools.news import NewsContext, search_news
@@ -47,7 +47,7 @@ def build_news_agent() -> CompiledStateGraph:
     LangGraph le propage à l'agent, à ses outils et à ses middlewares.
     """
     return create_agent(
-        get_llm(timeout=30, max_retries=1),
+        get_llm(timeout=30, max_retries=LLM_MAX_RETRIES),
         tools=[search_news],
         system_prompt=PROMPT_PATH.read_text(encoding="utf-8"),
         response_format=NewsDigest,

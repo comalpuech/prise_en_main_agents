@@ -43,7 +43,7 @@ def test_build_writer_uses_shared_llm_factory(monkeypatch):
 
     build_writer()
 
-    assert calls == [{"timeout": 30, "max_retries": 1}]
+    assert calls == [{"timeout": 30, "max_retries": llm.LLM_MAX_RETRIES}]
 
 
 def test_get_llm_falls_back_to_default_model_without_env(monkeypatch, tmp_path):

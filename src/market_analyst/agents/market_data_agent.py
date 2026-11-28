@@ -11,7 +11,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from langgraph.graph.state import CompiledStateGraph
 
 from market_analyst.config import get_settings
-from market_analyst.llm import get_llm
+from market_analyst.llm import LLM_MAX_RETRIES, get_llm
 from market_analyst.state import AnalystState
 from market_analyst.tools.market import get_market_metrics
 
@@ -30,7 +30,7 @@ def build_market_data_agent() -> CompiledStateGraph:
     if isinstance(model, ChatGoogleGenerativeAI):
         # Instance propre à cet agent ; la fabrique et les autres agents restent inchangés.
         model.timeout = 30
-        model.max_retries = 1
+        model.max_retries = LLM_MAX_RETRIES
     return create_agent(
         model,
         tools=[get_market_metrics],

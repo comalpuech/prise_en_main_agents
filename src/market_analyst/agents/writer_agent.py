@@ -7,7 +7,7 @@ from pathlib import Path
 
 from langchain.agents import create_agent
 
-from market_analyst.llm import get_llm
+from market_analyst.llm import LLM_MAX_RETRIES, get_llm
 from market_analyst.state import AnalystState
 
 # agents/writer_agent.py → parent = agents/ → parent = market_analyst/
@@ -36,7 +36,7 @@ def build_writer():
     Le modèle vient de `get_llm()` (LLM_MODEL du .env, sinon la valeur par défaut
     de config.py), comme pour les autres agents.
     """
-    model = get_llm(timeout=30, max_retries=1)
+    model = get_llm(timeout=30, max_retries=LLM_MAX_RETRIES)
     return create_agent(model=model, tools=[], system_prompt=SYSTEM_PROMPT)
 
 
